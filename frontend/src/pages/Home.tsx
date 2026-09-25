@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Home() {
   return (
     <div className="home">
@@ -7,7 +9,7 @@ function Home() {
         <div className="nav-links">
           <a href="#features">Features</a>
           <a href="#about">About</a>
-          <button>Login</button>
+          <Link to="/login">Login</Link>
         </div>
       </nav>
 
@@ -23,7 +25,9 @@ function Home() {
             through simple voice and text interaction.
           </p>
 
-          <button className="primary-button">Get Started</button>
+          <Link to="/login" className="primary-button">
+            Get Started
+          </Link>
         </div>
       </main>
     </div>
