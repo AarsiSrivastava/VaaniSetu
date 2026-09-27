@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api";
 
 function Login() {
@@ -12,7 +12,6 @@ function Login() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-
     setError("");
     setLoading(true);
 
@@ -38,46 +37,71 @@ function Login() {
 
   return (
     <div className="login-page">
-      <div className="login-card">
-        <div className="login-header">
-          <p className="dashboard-label">VAANISETU</p>
-          <h1>Welcome Back</h1>
-          <p>Login to access your student dashboard.</p>
+      <div className="login-background-glow"></div>
+
+      <div className="login-container">
+        <Link to="/" className="login-logo">
+          VaaniSetu
+        </Link>
+
+        <div className="login-card">
+          <div className="login-header">
+            <p className="dashboard-label">STUDENT PORTAL</p>
+
+            <h1>Welcome Back</h1>
+
+            <p>
+              Login to continue to your VaaniSetu student dashboard.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin}>
+            <div className="form-group">
+              <label htmlFor="email">Email Address</label>
+
+              <input
+                id="email"
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="password">Password</label>
+
+              <input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+            {error && <p className="login-error">{error}</p>}
+
+            <button
+              type="submit"
+              className="login-button"
+              disabled={loading}
+            >
+              {loading ? "Logging in..." : "Login to Dashboard"}
+            </button>
+          </form>
+
+          <div className="login-footer">
+            <span>Don't have an account?</span>
+            <Link to="/register">Create Account</Link>
+          </div>
         </div>
 
-        <form onSubmit={handleLogin}>
-          <div className="form-group">
-            <label>Email</label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Password</label>
-            <input
-              type="password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-
-          {error && <p className="login-error">{error}</p>}
-
-          <button
-            type="submit"
-            className="login-button"
-            disabled={loading}
-          >
-            {loading ? "Logging in..." : "Login"}
-          </button>
-        </form>
+        <Link to="/" className="back-home">
+          ← Back to Home
+        </Link>
       </div>
     </div>
   );
