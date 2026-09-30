@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api";
 
 interface Student {
@@ -56,7 +56,9 @@ function StudentDashboard() {
       <header className="dashboard-header">
         <div>
           <p className="dashboard-label">VAANISETU</p>
+
           <h1>Student Dashboard</h1>
+
           <p>Welcome back, {dashboard.student.name}!</p>
         </div>
 
@@ -80,12 +82,36 @@ function StudentDashboard() {
         </section>
 
         <section className="dashboard-grid">
-          {dashboard.features.map((feature) => (
-            <div className="dashboard-card" key={feature}>
-              <h3>{feature}</h3>
-              <p>Explore this VaaniSetu feature.</p>
-            </div>
-          ))}
+          {dashboard.features.map((feature) => {
+            if (feature === "Study Materials") {
+              return (
+                <Link
+                  to="/student/study-materials"
+                  className="dashboard-card"
+                  key={feature}
+                >
+                  <h3>📚 {feature}</h3>
+
+                  <p>
+                    Access notes, PDFs, and learning resources.
+                  </p>
+                </Link>
+              );
+            }
+
+            return (
+              <div
+                className="dashboard-card"
+                key={feature}
+              >
+                <h3>{feature}</h3>
+
+                <p>
+                  Explore this VaaniSetu feature.
+                </p>
+              </div>
+            );
+          })}
         </section>
       </main>
     </div>
