@@ -5,6 +5,7 @@ interface Material {
   title: string;
   type: string;
   content: string;
+  pdfUrl?: string;
 }
 
 interface Subject {
@@ -21,11 +22,12 @@ const subjects: Subject[] = [
     description: "Notes and resources for Data Structures and Algorithms.",
     materials: [
       {
-        title: "Arrays and Strings",
-        type: "Notes",
-        content:
-          "Arrays store elements in a continuous memory location and allow fast access using an index. Strings are sequences of characters commonly used for text processing.",
-      },
+  title: "Arrays and Strings",
+  type: "PDF",
+  content:
+    "Study material covering arrays, strings, traversal, searching, and common operations.",
+  pdfUrl: "/study-materials/Data_Structures.pdf",
+},
       {
         title: "Linked Lists",
         type: "Notes",
@@ -46,6 +48,7 @@ const subjects: Subject[] = [
       },
     ],
   },
+
   {
     name: "Python Programming",
     icon: "💻",
@@ -53,9 +56,10 @@ const subjects: Subject[] = [
     materials: [
       {
         title: "Python Basics",
-        type: "Notes",
+        type: "PDF",
         content:
-          "Python is a high-level, interpreted programming language known for its simple syntax and wide range of applications.",
+          "Python programming study material.",
+        pdfUrl: "/study-materials/Python_Basics_Study_Material.pdf",
       },
       {
         title: "Functions and Modules",
@@ -77,17 +81,19 @@ const subjects: Subject[] = [
       },
     ],
   },
+
   {
     name: "Artificial Intelligence",
     icon: "🤖",
     description: "AI concepts and learning resources.",
     materials: [
       {
-        title: "Introduction to AI",
-        type: "Notes",
-        content:
-          "Artificial Intelligence is the field of computer science focused on building systems that can perform tasks requiring human-like intelligence.",
-      },
+  title: "Introduction to AI",
+  type: "PDF",
+  content:
+    "Study material covering artificial intelligence, machine learning, neural networks, and AI applications.",
+  pdfUrl: "/study-materials/Artificial_Intelligence.pdf",
+},
       {
         title: "Machine Learning Basics",
         type: "Notes",
@@ -108,17 +114,19 @@ const subjects: Subject[] = [
       },
     ],
   },
+
   {
     name: "Cloud Computing",
     icon: "☁️",
     description: "Cloud computing notes and study resources.",
     materials: [
       {
-        title: "Introduction to Cloud Computing",
-        type: "Notes",
-        content:
-          "Cloud computing provides computing resources such as servers, storage, and databases over the internet.",
-      },
+  title: "Introduction to Cloud Computing",
+  type: "PDF",
+  content:
+    "Study material covering cloud computing, service models, deployment models, and cloud security.",
+  pdfUrl: "/study-materials/Cloud_Computing.pdf",
+},
       {
         title: "Cloud Service Models",
         type: "Notes",
@@ -142,10 +150,12 @@ const subjects: Subject[] = [
 ];
 
 function StudyMaterials() {
-  const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
-  const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(
+  const [selectedSubject, setSelectedSubject] = useState<string | null>(
     null
   );
+
+  const [selectedMaterial, setSelectedMaterial] =
+    useState<Material | null>(null);
 
   const handleViewMaterials = (subjectName: string) => {
     setSelectedSubject(
@@ -222,10 +232,41 @@ function StudyMaterials() {
               {selectedMaterial.type}
             </p>
 
-            <p>{selectedMaterial.content}</p>
+            {selectedMaterial.pdfUrl ? (
+              <div>
+                <iframe
+                  src={selectedMaterial.pdfUrl}
+                  title={selectedMaterial.title}
+                  width="100%"
+                  height="600px"
+                />
+
+                <div style={{ marginTop: "15px" }}>
+                  <a
+                    href={selectedMaterial.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    📄 Open PDF in New Tab
+                  </a>
+
+                  {" | "}
+
+                  <a
+                    href={selectedMaterial.pdfUrl}
+                    download
+                  >
+                    ⬇️ Download PDF
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <p>{selectedMaterial.content}</p>
+            )}
 
             <button
               onClick={() => setSelectedMaterial(null)}
+              style={{ marginTop: "20px" }}
             >
               Close Resource
             </button>

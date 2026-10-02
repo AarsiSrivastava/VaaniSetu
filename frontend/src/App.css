@@ -788,3 +788,203 @@
     min-height: auto;
   }
 }
+/* ================================
+   Study Materials
+================================ */
+
+.study-materials-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.study-materials-page header {
+  margin-bottom: 35px;
+}
+
+.study-materials-page header a {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.study-materials-page header a:hover {
+  text-decoration: underline;
+}
+
+.study-materials-page header h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 750;
+}
+
+.study-materials-page header p {
+  margin-top: 8px;
+  color: #667085;
+  font-size: 16px;
+}
+
+/* Subject cards */
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+}
+
+.material-card {
+  background: white;
+  border-radius: 18px;
+  padding: 26px;
+  border: 1px solid #e6e9f0;
+  box-shadow: 0 8px 25px rgba(20, 30, 60, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.material-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(20, 30, 60, 0.1);
+}
+
+.material-card h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.material-card > p {
+  color: #667085;
+  line-height: 1.6;
+  min-height: 48px;
+}
+
+/* Buttons */
+
+.material-card > button,
+.resource-item button,
+.resource-viewer > button {
+  border: none;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #4f46e5;
+  color: white;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.material-card > button:hover,
+.resource-item button:hover,
+.resource-viewer > button:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+/* Resource list */
+
+.resource-list {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #eaecf0;
+}
+
+.resource-list h3 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.resource-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: #f8f9fc;
+  border: 1px solid #eaecf0;
+}
+
+.resource-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resource-item strong {
+  font-size: 14px;
+}
+
+.resource-item span {
+  font-size: 12px;
+  color: #667085;
+}
+
+/* PDF viewer */
+
+.resource-viewer {
+  margin-top: 35px;
+  background: white;
+  border-radius: 18px;
+  padding: 26px;
+  border: 1px solid #e6e9f0;
+  box-shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+}
+
+.resource-viewer h2 {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+
+.resource-type {
+  color: #667085;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.resource-viewer iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 1px solid #dfe3ea;
+  border-radius: 10px;
+  background: #f8f9fc;
+}
+
+.resource-viewer a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.resource-viewer a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .study-materials-page {
+    padding: 25px 18px;
+  }
+
+  .study-materials-page header h1 {
+    font-size: 30px;
+  }
+
+  .materials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-item {
+    align-items: flex-start;
+  }
+
+  .resource-viewer iframe {
+    min-height: 500px;
+  }
+}
