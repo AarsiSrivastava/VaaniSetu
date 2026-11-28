@@ -15,3 +15,4 @@ starlette==1.6.0
 typing-inspection==0.4.4
 typing_extensions==4.16.0
 uvicorn==0.53.0
+pip freeze | grep -i '^openai=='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

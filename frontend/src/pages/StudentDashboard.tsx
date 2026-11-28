@@ -112,6 +112,17 @@ function StudentDashboard() {
               </div>
             );
           })}
+          <Link
+  to="/student/assistant"
+  className="dashboard-card"
+>
+  <h3>🤖 AI Assistant</h3>
+
+  <p>
+    Chat with VaaniSetu AI for academic help,
+    programming guidance, and learning support.
+  </p>
+</Link>
         </section>
       </main>
     </div>

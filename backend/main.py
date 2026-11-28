@@ -5,6 +5,7 @@ from app.models.user import User
 from app.routers.users import router as users_router
 from app.routers.student import router as student_router
 from fastapi.middleware.cors import CORSMiddleware
+from app.routers.assistant import router as assistant_router
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -24,6 +25,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(student_router)
+app.include_router(assistant_router)
 @app.get("/")
 def root():
     return {
