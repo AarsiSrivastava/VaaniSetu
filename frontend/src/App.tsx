@@ -6,6 +6,7 @@ import Login from "./pages/Login";
 import StudentDashboard from "./pages/StudentDashboard";
 import StudyMaterials from "./pages/StudyMaterials";
 import AIAssistant from "./pages/AIAssistant";
+import Timetable from "./pages/Timetable";
 
 function App() {
   return (
@@ -28,6 +29,10 @@ function App() {
           path="/student/assistant"
           element={<AIAssistant />}
         />
+        <Route
+  path="/student/timetable"
+  element={<Timetable />}
+/>
       </Routes>
     </BrowserRouter>
   );

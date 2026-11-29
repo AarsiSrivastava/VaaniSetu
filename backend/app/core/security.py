@@ -9,10 +9,17 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.models.user import User, UserRole
 
+import os
+from dotenv import load_dotenv
 
 password_hash = PasswordHash.recommended()
 
-SECRET_KEY = "vaanisetu-development-secret-key"
+load_dotenv()
+
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ValueError("JWT_SECRET_KEY is not configured")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 

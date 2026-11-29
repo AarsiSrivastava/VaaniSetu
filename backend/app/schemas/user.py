@@ -1,3 +1,4 @@
+
 from pydantic import BaseModel, EmailStr
 
 from app.models.user import UserRole
@@ -7,7 +8,6 @@ class UserCreate(BaseModel):
     name: str
     email: EmailStr
     password: str
-    role: UserRole = UserRole.student
 
 
 class UserResponse(BaseModel):
@@ -19,7 +19,8 @@ class UserResponse(BaseModel):
 
     class Config:
         from_attributes = True
-        
+
+
 class UserLogin(BaseModel):
     email: EmailStr
     password: str

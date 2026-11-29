@@ -7,7 +7,8 @@ from app.core.security import (
     hash_password,
     verify_password,
 )
-from app.models.user import User
+
+from app.models.user import User, UserRole
 from app.schemas.user import UserCreate, UserLogin, UserResponse
 
 
@@ -35,7 +36,7 @@ def register_user(user: UserCreate, db: Session = Depends(get_db)):
         name=user.name,
         email=user.email,
         password_hash=hash_password(user.password),
-        role=user.role
+        role=UserRole.role
     )
 
     db.add(new_user)

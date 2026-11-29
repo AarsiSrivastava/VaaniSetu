@@ -98,6 +98,18 @@ function StudentDashboard() {
                 </Link>
               );
             }
+            if (feature === "Timetable") {
+  return (
+    <Link
+      to="/student/timetable"
+      className="dashboard-card"
+      key={feature}
+    >
+      <h3>📅 Class Timetable</h3>
+      <p>View your weekly class schedule, subjects, faculty, and classrooms.</p>
+    </Link>
+  );
+}
 
             return (
               <div
@@ -123,6 +135,8 @@ function StudentDashboard() {
     programming guidance, and learning support.
   </p>
 </Link>
+
+
         </section>
       </main>
     </div>
