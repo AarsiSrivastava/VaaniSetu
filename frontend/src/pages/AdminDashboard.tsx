@@ -80,28 +80,28 @@ function AdminDashboard() {
 
   const modules = [
     {
-      icon: "🎓",
       title: "Student Management",
-      description: "View and manage student accounts.",
+      description: "View, search, and manage student accounts.",
       path: "/admin/students",
+      icon: "🎓",
     },
     {
-      icon: "👨‍🏫",
       title: "Teacher Management",
-      description: "View and manage teacher accounts.",
-      path: "",
+      description: "View, search, and manage teacher accounts.",
+      path: "/admin/teachers",
+      icon: "👨‍🏫",
     },
     {
-      icon: "📅",
       title: "Timetable Management",
-      description: "Manage campus class schedules.",
+      description: "Manage academic timetables.",
       path: "",
+      icon: "📅",
     },
     {
-      icon: "📚",
       title: "Study Materials",
       description: "Manage academic learning resources.",
       path: "",
+      icon: "📚",
     },
   ];
 
