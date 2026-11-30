@@ -1,6 +1,5 @@
 
 from pydantic import BaseModel, EmailStr
-
 from app.models.user import UserRole
 
 
@@ -24,3 +23,7 @@ class UserResponse(BaseModel):
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
+
+
+class UserStatusUpdate(BaseModel):
+    is_active: bool

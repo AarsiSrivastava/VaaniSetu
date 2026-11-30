@@ -36,7 +36,8 @@ def register_user(user: UserCreate, db: Session = Depends(get_db)):
         name=user.name,
         email=user.email,
         password_hash=hash_password(user.password),
-        role=UserRole.role
+        role=UserRole.student
+
     )
 
     db.add(new_user)
@@ -73,6 +74,9 @@ def login_user(user: UserLogin, db: Session = Depends(get_db)):
     )
 
     return {
-        "access_token": access_token,
-        "token_type": "bearer"
-    }
+    "access_token": access_token,
+    "token_type": "bearer",
+    "role": existing_user.role.value,
+    "user_id": existing_user.id,
+    "name": existing_user.name
+}

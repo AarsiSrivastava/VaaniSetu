@@ -22,11 +22,23 @@ function Login() {
       });
 
       localStorage.setItem(
-        "access_token",
-        response.data.access_token
-      );
+  "access_token",
+  response.data.access_token
+);
 
-      navigate("/student/dashboard");
+const role = response.data.role;
+
+if (role === "admin") {
+  navigate("/admin/dashboard");
+} else if (role === "student") {
+  navigate("/student/dashboard");
+} else if (role === "teacher") {
+  setError("Teacher dashboard is not available yet.");
+  localStorage.removeItem("access_token");
+} else {
+  setError("Unable to identify your account role. Please try again.");
+  localStorage.removeItem("access_token");
+}
     } catch (err) {
       console.error(err);
       setError("Invalid email or password.");
