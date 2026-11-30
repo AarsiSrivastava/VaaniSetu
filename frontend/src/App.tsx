@@ -8,7 +8,7 @@ import StudyMaterials from "./pages/StudyMaterials";
 import AIAssistant from "./pages/AIAssistant";
 import Timetable from "./pages/Timetable";
 import AdminDashboard from "./pages/AdminDashboard";
-
+import StudentManagement from "./pages/StudentManagement";
 function App() {
   return (
     <BrowserRouter>
@@ -37,6 +37,10 @@ function App() {
         <Route
   path="/admin/dashboard"
   element={<AdminDashboard />}
+/>
+<Route
+  path="/admin/students"
+  element={<StudentManagement />}
 />
       </Routes>
     </BrowserRouter>
